@@ -1,0 +1,56 @@
+<ion-content class="ion-padding login-page">
+
+  <div class="login-container">
+
+    <div class="header">
+      <h1>Create Account 🚀</h1>
+      <p>Sign up to get started</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+
+        <!-- Name -->
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-input placeholder="Full Name" [(ngModel)]="name"></ion-input>
+        </ion-item>
+
+        <!-- Email -->
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input type="email" placeholder="Email" [(ngModel)]="email"></ion-input>
+        </ion-item>
+
+        <!-- Password -->
+        <ion-item>
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Password"
+            [(ngModel)]="password">
+          </ion-input>
+
+          <ion-button fill="clear" slot="end" (click)="togglePassword()">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- Register Button -->
+        <ion-button expand="block" (click)="register()" [disabled]="loading">
+          {{ loading ? 'Registering...' : 'Sign Up' }}
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div class="footer">
+      <p>
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

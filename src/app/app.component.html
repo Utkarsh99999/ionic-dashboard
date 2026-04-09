@@ -1,33 +1,72 @@
 <ion-app>
+  <!-- ✅ AUTH PAGES (NO SIDEBAR AT ALL) -->
+  @if (!(auth.isLoggedIn$ | async)) {
+  <ng-container>
+    <ion-router-outlet></ion-router-outlet>
+  </ng-container>
+  } @else {
+  <!-- ✅ MAIN APP (WITH SIDEBAR) -->
   <ion-split-pane contentId="main-content">
-    <ion-menu contentId="main-content" type="overlay">
+    <!-- ✅ SIDEBAR -->
+    <ion-menu contentId="main-content" menuId="main-menu" type="overlay">
       <ion-content>
-        <ion-list id="inbox-list">
-          <ion-list-header>Inbox</ion-list-header>
-          <ion-note>hi&#64;ionicframework.com</ion-note>
-
-          @for (p of appPages; track p; let i = $index) {
-            <ion-menu-toggle auto-hide="false">
-              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
-                <ion-label>{{ p.title }}</ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          }
-        </ion-list>
-
-        <ion-list id="labels-list">
-          <ion-list-header>Labels</ion-list-header>
-
-          @for (label of labels; track label) {
-            <ion-item lines="none">
-              <ion-icon aria-hidden="true" slot="start" ios="bookmark-outline" md="bookmark-sharp"></ion-icon>
-              <ion-label>{{ label }}</ion-label>
+        <ion-list>
+          @for (p of appPages; track p) {
+          <ion-menu-toggle auto-hide="true">
+            <ion-item [routerLink]="[p.url]">
+              <ion-label>{{ p.title }}</ion-label>
             </ion-item>
+          </ion-menu-toggle>
           }
         </ion-list>
       </ion-content>
     </ion-menu>
-    <ion-router-outlet id="main-content"></ion-router-outlet>
+
+    <!-- ✅ MAIN CONTENT -->
+    <div class="ion-page" id="main-content">
+      <ion-header>
+        <ion-toolbar color="primary">
+
+          <!-- Left: Menu Button -->
+          <ion-buttons slot="start">
+            <ion-menu-button autoHide="true"></ion-menu-button>
+          </ion-buttons>
+
+          <!-- Center: App Title or User Name -->
+          <!-- <ion-title>
+            {{ user.name }}
+            {{ user.email }}
+          </ion-title> -->
+
+          <!-- Right: User Icon -->
+          <ion-buttons slot="end">
+            <ion-button id="user-popover-btn">
+              <ion-icon name="person-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-popover #popover trigger="user-popover-btn" triggerAction="click">
+        <ng-template>
+          <ion-content class="ion-padding">
+
+            <h3>{{ user?.name || '---' }}</h3>
+            <p>{{ user?.email || '---' }}</p>
+
+            <ion-button expand="block" color="danger" (click)="logout()">
+              Logout
+            </ion-button>
+
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+
+      <ion-content>
+        <ion-router-outlet></ion-router-outlet>
+      </ion-content>
+    </div>
   </ion-split-pane>
+  }
 </ion-app>

@@ -1,0 +1,65 @@
+<ion-content class="ion-padding login-page">
+
+  <div class="login-container">
+
+    <!-- Logo / Title -->
+    <div class="header">
+      <h1>Welcome Back 👋</h1>
+      <p>Login to continue</p>
+    </div>
+
+    <!-- Form -->
+    <ion-card>
+
+      <ion-card-content>
+
+        <!-- Email -->
+        <ion-item lines="full">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input
+            type="email"
+            placeholder="Email"
+            [(ngModel)]="email">
+          </ion-input>
+        </ion-item>
+
+        <!-- Password -->
+        <ion-item lines="full">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Password"
+            [(ngModel)]="password">
+          </ion-input>
+
+          <ion-button fill="clear" slot="end" (click)="togglePassword()">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- Forgot -->
+        <div class="forgot">
+          <ion-button fill="clear" size="small">
+            Forgot Password?
+          </ion-button>
+        </div>
+
+        <ion-button expand="block" (click)="login()" [disabled]="loading">
+          {{ loading ? 'Logging In...' : 'Login' }}
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- Signup Link -->
+    <div class="footer">
+      <p>
+        Don't have an account?
+        <a routerLink="/signup">Sign up</a>
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

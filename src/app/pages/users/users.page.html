@@ -1,0 +1,27 @@
+<ion-content class="ion-padding">
+
+  <!-- Add New User -->
+  <!-- <div class="new-user-form">
+    <ion-input placeholder="Name" [(ngModel)]="newUser.name"></ion-input>
+    <ion-input placeholder="Email" [(ngModel)]="newUser.email"></ion-input>
+    <ion-button (click)="createUser()">Add User</ion-button>
+  </div> -->
+
+  <ion-list>
+    <ion-item *ngFor="let user of users">
+      <ion-label>
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.email }}</p>
+      </ion-label>
+
+      <!-- Toggle Active -->
+      <ion-toggle slot="end" [checked]="user.isActive" (ionChange)="toggleActive(user)"></ion-toggle>
+
+      <!-- Delete Button -->
+      <ion-button slot="end" color="danger" fill="clear" (click)="deleteUser(user)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
